@@ -5,6 +5,7 @@ Scope: folder
 Load now, run on trigger
 
 include: "./logic.md"
+include: "./params.md"
 
 var $LANG = "Kilo_CS"
 var $SINT = ["Grok"]
@@ -18,8 +19,10 @@ Trigger: when asked to start Kilo
 startAgent {
  Read folder "./kilo_cs" as $SYST
  For Each $S in $SYST {
-  Load $S.
-  Store $S in $SYSTEM.
+  IF $MODULES[$S] = true THEN
+   Load $S.
+   Store $S in $SYSTEM.
+  END IF
  }
 }
 
